@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<title>Lab 10: Maps &amp; Searching</title>
+<link rel="stylesheet" href="../style/cs21.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article">
+<div id="header">
+</div>
+<div id="content">
+<h2 id="_lab_10_maps_searching" class="discrete">Lab 10: Maps &amp; Searching</h2>
+<h2 id="_objectives" class="discrete">Objectives</h2>
+<div class="ulist">
+<ul>
+<li>
+<p>Store and retrieve information using a HashMap.</p>
+</li>
+<li>
+<p>Use common Map methods to manipulate data.</p>
+</li>
+<li>
+<p>Implement linear search.</p>
+</li>
+<li>
+<p>Compare different approaches to finding information.</p>
+</li>
+<li>
+<p>Analyze the runtime of simple algorithms.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Start by creating a <code>/lab10</code> folder for yourself.</p>
+</div>
+<div class="paragraph">
+<p>Run the following command to format your code as you work through this lab: <code>astyle --style=java YourJavaFileName.java</code>.</p>
+</div>
+<div class="paragraph">
+<p>Hint: to quickly recompile all your java files, run <code>javac *.java</code>.</p>
+</div>
+<h2 id="_overview" class="discrete">Overview</h2>
+<div class="paragraph">
+<p>Today, you will implement a small inventory system
+for a library.</p>
+</div>
+<div class="paragraph">
+<p>The library maintains an array containing the titles
+of all books in its collection. If the library has
+multiple copies of a book, its title appears multiple
+times in the array.</p>
+</div>
+<div class="paragraph">
+<p>You will use arrays, linear search, and maps to
+answer questions about the library&#8217;s inventory.</p>
+</div>
+<div class="paragraph">
+<p>Work through the sections in order. Compile and test your program after each section rather than waiting until the end.</p>
+</div>
+<hr>
+<h2 id="_getting_started" class="discrete">Getting Started</h2>
+<div class="paragraph">
+<p>Create a java file called <code>Library.java</code> and paste this code into it.
+Be sure to format the code using the <code>astyle</code> command.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>import java.util.Map;
+import java.util.HashMap;
+
+public class Library {
+
+    public static void main(String[] args) {
+
+        String[] books = {
+            "Dune",
+            "The Hobbit",
+            "Frankenstein",
+            "Dune",
+            "Dracula",
+            "The Hobbit",
+            "Dune",
+            "Jane Eyre",
+            "Dracula",
+            "Rebecca"
+        };
+
+        // Test your methods here.
+    }
+}</code></pre>
+</div>
+</div>
+<hr>
+<h2 id="_1_finding_a_book" class="discrete">1. Finding a Book</h2>
+<div class="paragraph">
+<p>Write the following method:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>public static int findBook(String[] books, String title)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This method should use linear search to find the
+first occurrence of the given book title.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>If the book exists, return its index.</p>
+</li>
+<li>
+<p>If the book does not exist, return -1.</p>
+</li>
+<li>
+<p>Remember to use <code>.equals()</code> to compare Strings!</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>TODO:</strong> Test your code.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>System.out.println(findBook(books, "Dune"));
+System.out.println(findBook(books, "Dracula"));
+System.out.println(findBook(books, "Rebecca"));
+System.out.println(findBook(books, "The Shining"));</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The above print statements should give you the following output.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>0
+4
+9
+-1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Answer the following questions in a file called <code>answers.txt</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>TODO:</strong> Reflection Questions:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Why do we return immediately after finding a match?</p>
+</li>
+<li>
+<p>Does this method require the array to be sorted?</p>
+</li>
+<li>
+<p>What happens if multiple copies of the book exist?</p>
+</li>
+<li>
+<p>What is the worst-case runtime of this method?</p>
+</li>
+</ol>
+</div>
+<hr>
+<h2 id="_3_test_polymorphism" class="discrete">3. Test Polymorphism</h2>
+<div class="paragraph">
+<p>Create <code>EventLab.java</code> with the following code:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>public class EventLab {
+    public static void main(String[] args) {
+        CampusEvent[] events = new CampusEvent[2];
+        events[0] = new Workshop("Painting", 3);
+        events[1] = new Film("Documentary", 80);
+
+        for (int i = 0; i < events.length; i++) {
+            System.out.println(events[i].getName() + ": "
+                    + events[i].getDuration() + " minutes");
+        }
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Compile all your java files and run <code>java EventLab</code>. You should see this output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>Painting: 90 minutes
+Documentary: 80 minutes</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In your <code>answers.txt</code> file, explain why the same call to <code>getDuration()</code> behaves
+differently for the two objects.</p>
+</div>
+<hr>
+<h2 id="_4_read_events_from_a_file" class="discrete">4. Read Events from a File</h2>
+<div class="paragraph">
+<p>Create a file called <code>events.txt</code> with exactly the following contents:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>4
+WORKSHOP Painting 3
+FILM Documentary 80
+WORKSHOP Robotics 2
+FILM Animation 95</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The first integer is the number of events. Each subsequent record contains a type, a one-word name, and an integer. You may assume the input is correctly formatted and all numbers are positive.</p>
+</div>
+<div class="paragraph">
+<p>Add the following method to <code>EventLab</code> (imports belong at the top of the file):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>public static CampusEvent[] readEvents(String filename)
+        throws FileNotFoundException {
+    try (Scanner input = new Scanner(new File(filename))) {
+        int count = input.nextInt();
+        CampusEvent[] events = new CampusEvent[count];
+
+        for (int i = 0; i < count; i++) {
+            String type = input.next();
+            String name = input.next();
+            int value = input.nextInt();
+
+            // TODO: Create the appropriate subclass and store it
+            // in events[i].
+        }
+
+        return events;
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Complete the <strong>TODO</strong>. Update <code>main</code> to call <code>readEvents("events.txt")</code> instead of constructing the two objects manually. Add <code>throws FileNotFoundException</code> to the declaration of <code>main</code> or handle the exception with a <code>try</code>/<code>catch</code> block.</p>
+</div>
+<hr>
+<h2 id="_5_process_the_array" class="discrete">5. Process the Array</h2>
+<div class="paragraph">
+<p>In <code>EventLab</code>, implement a method with the following signature:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>public static int totalDuration(CampusEvent[] events)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Return the sum of the durations of all events. Call this method from <code>main</code> and print the result after printing each event.</p>
+</div>
+<div class="paragraph">
+<p>After saving and compiling all your java files, run <code>java EventLab</code> again. You
+should get the following output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>Painting: 90 minutes
+Documentary: 80 minutes
+Robotics: 60 minutes
+Animation: 95 minutes
+Total: 325 minutes</code></pre>
+</div>
+</div>
+<hr>
+<h2 id="_submit_your_work" class="discrete">Submit Your Work</h2>
+<div class="paragraph">
+<p>Upload the following files to Gradescope:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Timed.java</code></p>
+</li>
+<li>
+<p><code>CampusEvent.java</code></p>
+</li>
+<li>
+<p><code>Workshop.java</code></p>
+</li>
+<li>
+<p><code>Film.java</code></p>
+</li>
+<li>
+<p><code>EventLab.java</code></p>
+</li>
+<li>
+<p><code>events.txt</code></p>
+</li>
+<li>
+<p><code>answers.txt</code> (four short conceptual responses)</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Submit your own work. If you are stuck, submit what you have completed and include a brief description of the issue in <code>answers.txt</code>.</p>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Last updated 2026-11-30 19:47:44 -0500
+</div>
+</div>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  messageStyle: "none",
+  tex2jax: {
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    ignoreClass: "nostem|nolatexmath"
+  },
+  asciimath2jax: {
+    delimiters: [["\\$", "\\$"]],
+    ignoreClass: "nostem|noasciimath"
+  },
+  TeX: { equationNumbers: { autoNumber: "none" } }
+})
+MathJax.Hub.Register.StartupHook("AsciiMath Jax Ready", function () {
+  MathJax.InputJax.AsciiMath.postfilterHooks.Add(function (data, node) {
+    if ((node = data.script.parentNode) && (node = node.parentNode) && node.classList.contains("stemblock")) {
+      data.math.root.display = "block"
+    }
+    return data
+  })
+})
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+</body>
+</html>

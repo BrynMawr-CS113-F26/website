@@ -243,7 +243,7 @@
 
 
 // * Assignment 11: Sorting, Due Dec 4
-* Lab Dec 1: Searching & Runtime Analysis
+* Lab Dec 1: link:assts/lab10.html[Maps & Searching]
 
 |
 * Chapter 12.7: Sequential Search
