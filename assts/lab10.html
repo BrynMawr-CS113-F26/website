@@ -97,7 +97,7 @@ public class Library {
 <hr>
 <h2 id="_1_finding_a_book" class="discrete">1. Finding a Book</h2>
 <div class="paragraph">
-<p>Write the following method:</p>
+<p><strong>TODO:</strong> Write the following method:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -122,7 +122,7 @@ first occurrence of the given book title.</p>
 </ul>
 </div>
 <div class="paragraph">
-<p><strong>TODO:</strong> Test your code.</p>
+<p><strong>TODO:</strong> Test your code:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -166,154 +166,185 @@ System.out.println(findBook(books, "The Shining"));</code></pre>
 </ol>
 </div>
 <hr>
-<h2 id="_3_test_polymorphism" class="discrete">3. Test Polymorphism</h2>
+<h2 id="_2_counting_copies_using_an_array" class="discrete">2. Counting Copies Using an Array</h2>
 <div class="paragraph">
-<p>Create <code>EventLab.java</code> with the following code:</p>
+<p><strong>TODO:</strong> Write the following method:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code>public class EventLab {
-    public static void main(String[] args) {
-        CampusEvent[] events = new CampusEvent[2];
-        events[0] = new Workshop("Painting", 3);
-        events[1] = new Film("Documentary", 80);
-
-        for (int i = 0; i < events.length; i++) {
-            System.out.println(events[i].getName() + ": "
-                    + events[i].getDuration() + " minutes");
-        }
-    }
-}</code></pre>
+<pre class="highlight"><code>public static int countCopies(String[] books, String title)</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Compile all your java files and run <code>java EventLab</code>. You should see this output:</p>
+<p>This method should return the total number of copies
+of the specified book.</p>
+</div>
+<div class="paragraph">
+<p>Unlike <code>findBook()</code>, this method must continue
+searching after finding a match.</p>
+</div>
+<div class="paragraph">
+<p><strong>TODO:</strong> Test your code:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code>Painting: 90 minutes
-Documentary: 80 minutes</code></pre>
+<pre class="highlight"><code>System.out.println(countCopies(books, "Dune"));
+System.out.println(countCopies(books, "Dracula"));
+System.out.println(countCopies(books, "Rebecca"));
+System.out.println(countCopies(books, "The Shining"));</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>In your <code>answers.txt</code> file, explain why the same call to <code>getDuration()</code> behaves
-differently for the two objects.</p>
+<p>The above print statements should give you the following output.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>3
+2
+1
+0</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Answer the following questions in a file called <code>answers.txt</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>TODO:</strong> Reflection Questions:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Why can&#8217;t we return immediately upon finding a match?</p>
+</li>
+<li>
+<p>How many elements must this method examine?</p>
+</li>
+<li>
+<p>What is its best-case runtime?</p>
+</li>
+<li>
+<p>What is its worst-case runtime?</p>
+</li>
+</ol>
 </div>
 <hr>
-<h2 id="_4_read_events_from_a_file" class="discrete">4. Read Events from a File</h2>
+<h2 id="_3_building_an_inventory_map" class="discrete">3. Building an Inventory Map</h2>
 <div class="paragraph">
-<p>Create a file called <code>events.txt</code> with exactly the following contents:</p>
+<p>Searching through the entire array every time we
+want to count the copies of a book is inconvenient.</p>
+</div>
+<div class="paragraph">
+<p>Instead, let&#8217;s build a Map that stores the number
+of copies of every book in the library.</p>
+</div>
+<div class="paragraph">
+<p><strong>TODO:</strong> Write the following method:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code>4
-WORKSHOP Painting 3
-FILM Documentary 80
-WORKSHOP Robotics 2
-FILM Animation 95</code></pre>
+<pre class="highlight"><code>public static Map&lt;String, Integer&gt; buildInventory(
+        String[] books)</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The first integer is the number of events. Each subsequent record contains a type, a one-word name, and an integer. You may assume the input is correctly formatted and all numbers are positive.</p>
+<p>The method should:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Create an empty HashMap.</p>
+</li>
+<li>
+<p>Iterate over the array of books.</p>
+</li>
+<li>
+<p>Add each title to the map, or update its count
+if it already exists.</p>
+</li>
+<li>
+<p>Return the completed map.</p>
+</li>
+</ol>
 </div>
 <div class="paragraph">
-<p>Add the following method to <code>EventLab</code> (imports belong at the top of the file):</p>
+<p>You may use <code>containsKey()</code> and <code>get()</code>, or
+<code>getOrDefault()</code> to accomplish this.</p>
+</div>
+<div class="paragraph">
+<p><strong>TODO:</strong> Test your code:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code>import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.Scanner;</code></pre>
-</div>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code>public static CampusEvent[] readEvents(String filename)
-        throws FileNotFoundException {
-    try (Scanner input = new Scanner(new File(filename))) {
-        int count = input.nextInt();
-        CampusEvent[] events = new CampusEvent[count];
+<pre class="highlight"><code>Map&lt;String, Integer&gt; inventory = buildInventory(books);
 
-        for (int i = 0; i < count; i++) {
-            String type = input.next();
-            String name = input.next();
-            int value = input.nextInt();
-
-            // TODO: Create the appropriate subclass and store it
-            // in events[i].
-        }
-
-        return events;
-    }
-}</code></pre>
+System.out.println(inventory);</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Complete the <strong>TODO</strong>. Update <code>main</code> to call <code>readEvents("events.txt")</code> instead of constructing the two objects manually. Add <code>throws FileNotFoundException</code> to the declaration of <code>main</code> or handle the exception with a <code>try</code>/<code>catch</code> block.</p>
+<p>Expected output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>Dune         -&gt; 3
+The Hobbit   -&gt; 2
+Frankenstein -&gt; 1
+Dracula      -&gt; 2
+Jane Eyre    -&gt; 1
+Rebecca      -&gt; 1</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Note: HashMap does not guarantee the order in which
+its entries are printed.</p>
+</div>
+<div class="paragraph">
+<p>Answer the following questions in a file called <code>answers.txt</code>.</p>
+</div>
+<div class="paragraph">
+<p><strong>TODO:</strong> Reflection Questions:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Why is a book title a reasonable key?</p>
+</li>
+<li>
+<p>Why do we use Integer as the value type?</p>
+</li>
+<li>
+<p>Why are there only six mappings when there
+are ten elements in the original array?</p>
+</li>
+</ol>
 </div>
 <hr>
-<h2 id="_5_process_the_array" class="discrete">5. Process the Array</h2>
+<h2 id="_4_runtime_analysis" class="discrete">4. Runtime Analysis</h2>
 <div class="paragraph">
-<p>In <code>EventLab</code>, implement a method with the following signature:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code>public static int totalDuration(CampusEvent[] events)</code></pre>
-</div>
+<p><strong>TODO:</strong> Answer the following questions in your <code>answers.txt</code> file.</p>
 </div>
 <div class="paragraph">
-<p>Return the sum of the durations of all events. Call this method from <code>main</code> and print the result after printing each event.</p>
+<p>Suppose the library has n books in its original array.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>What are the best-case and worst-case runtimes of <code>findBook(books, title);</code>? Explain what inputs produce each case.</p>
+</li>
+<li>
+<p>What is the runtime of <code>countCopies(books, title);</code>? Does it depend on how many copies of the title exist?</p>
+</li>
+<li>
+<p>What is the expected runtime of building the entire inventory map?</p>
+</li>
+</ol>
 </div>
 <div class="paragraph">
-<p>After saving and compiling all your java files, run <code>java EventLab</code> again. You
-should get the following output:</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code>Painting: 90 minutes
-Documentary: 80 minutes
-Robotics: 60 minutes
-Animation: 95 minutes
-Total: 325 minutes</code></pre>
-</div>
-</div>
-<hr>
-<h2 id="_submit_your_work" class="discrete">Submit Your Work</h2>
-<div class="paragraph">
-<p>Upload the following files to Gradescope:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><code>Timed.java</code></p>
-</li>
-<li>
-<p><code>CampusEvent.java</code></p>
-</li>
-<li>
-<p><code>Workshop.java</code></p>
-</li>
-<li>
-<p><code>Film.java</code></p>
-</li>
-<li>
-<p><code>EventLab.java</code></p>
-</li>
-<li>
-<p><code>events.txt</code></p>
-</li>
-<li>
-<p><code>answers.txt</code> (four short conceptual responses)</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>Submit your own work. If you are stuck, submit what you have completed and include a brief description of the issue in <code>answers.txt</code>.</p>
+<p><strong>TODO</strong>: Show Prof. Shiptoski your work and then you are all done with lab 10.</p>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-30 19:47:44 -0500
+Last updated 2026-11-30 20:04:19 -0500
 </div>
 </div>
 <script type="text/x-mathjax-config">

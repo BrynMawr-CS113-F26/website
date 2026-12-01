@@ -80,7 +80,7 @@ public class Library {
 [discrete]
 = 1. Finding a Book
 
-Write the following method:
+**TODO:** Write the following method:
 
 [source]
 ----
@@ -94,7 +94,7 @@ first occurrence of the given book title.
 - If the book does not exist, return -1.
 - Remember to use `.equals()` to compare Strings!
 
-**TODO:** Test your code.
+**TODO:** Test your code:
 
 [source]
 ----
@@ -125,127 +125,124 @@ Answer the following questions in a file called `answers.txt`.
 
 ---
 [discrete]
-= 3. Test Polymorphism
+= 2. Counting Copies Using an Array
 
-Create `EventLab.java` with the following code:
-
-[source, subs="quotes"]
-----
-public class EventLab {
-    public static void main(String[] args) {
-        CampusEvent[] events = new CampusEvent[2];
-        events[0] = new Workshop("Painting", 3);
-        events[1] = new Film("Documentary", 80);
-
-        for (int i = 0; i < events.length; i++) {
-            System.out.println(events[i].getName() + ": "
-                    + events[i].getDuration() + " minutes");
-        }
-    }
-}
-----
-
-Compile all your java files and run `java EventLab`. You should see this output:
+**TODO:** Write the following method:
 
 [source]
 ----
-Painting: 90 minutes
-Documentary: 80 minutes
+public static int countCopies(String[] books, String title)
 ----
 
-In your `answers.txt` file, explain why the same call to `getDuration()` behaves
-differently for the two objects.
+This method should return the total number of copies
+of the specified book.
+
+Unlike `findBook()`, this method must continue
+searching after finding a match.
+
+**TODO:** Test your code:
+
+[source]
+----
+System.out.println(countCopies(books, "Dune"));
+System.out.println(countCopies(books, "Dracula"));
+System.out.println(countCopies(books, "Rebecca"));
+System.out.println(countCopies(books, "The Shining"));
+----
+
+The above print statements should give you the following output.
+
+[source]
+----
+3
+2
+1
+0
+----
+
+Answer the following questions in a file called `answers.txt`.
+
+**TODO:** Reflection Questions:
+
+1. Why can't we return immediately upon finding a match?
+2. How many elements must this method examine?
+3. What is its best-case runtime?
+4. What is its worst-case runtime?
 
 ---
 [discrete]
-= 4. Read Events from a File
+= 3. Building an Inventory Map
 
-Create a file called `events.txt` with exactly the following contents:
+Searching through the entire array every time we
+want to count the copies of a book is inconvenient.
+
+Instead, let's build a Map that stores the number
+of copies of every book in the library.
+
+**TODO:** Write the following method:
 
 [source]
 ----
-4
-WORKSHOP Painting 3
-FILM Documentary 80
-WORKSHOP Robotics 2
-FILM Animation 95
+public static Map<String, Integer> buildInventory(
+        String[] books)
 ----
 
-The first integer is the number of events. Each subsequent record contains a type, a one-word name, and an integer. You may assume the input is correctly formatted and all numbers are positive.
+The method should:
 
-Add the following method to `EventLab` (imports belong at the top of the file):
+1. Create an empty HashMap.
+2. Iterate over the array of books.
+3. Add each title to the map, or update its count
+   if it already exists.
+4. Return the completed map.
 
+You may use `containsKey()` and `get()`, or
+`getOrDefault()` to accomplish this.
 
-[source, subs="quotes"]
+**TODO:** Test your code:
+
+[source]
 ----
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.Scanner;
-----
+Map<String, Integer> inventory = buildInventory(books);
 
-[source, subs="quotes"]
-----
-public static CampusEvent[] readEvents(String filename)
-        throws FileNotFoundException {
-    try (Scanner input = new Scanner(new File(filename))) {
-        int count = input.nextInt();
-        CampusEvent[] events = new CampusEvent[count];
-
-        for (int i = 0; i < count; i++) {
-            String type = input.next();
-            String name = input.next();
-            int value = input.nextInt();
-
-            // TODO: Create the appropriate subclass and store it
-            // in events[i].
-        }
-
-        return events;
-    }
-}
+System.out.println(inventory);
 ----
 
-Complete the **TODO**. Update `main` to call `readEvents("events.txt")` instead of constructing the two objects manually. Add `throws FileNotFoundException` to the declaration of `main` or handle the exception with a `try`/`catch` block.
+Expected output:
+
+[source]
+----
+Dune         -> 3
+The Hobbit   -> 2
+Frankenstein -> 1
+Dracula      -> 2
+Jane Eyre    -> 1
+Rebecca      -> 1
+----
+
+Note: HashMap does not guarantee the order in which
+its entries are printed.
+
+Answer the following questions in a file called `answers.txt`.
+
+**TODO:** Reflection Questions:
+
+1. Why is a book title a reasonable key?
+2. Why do we use Integer as the value type?
+3. Why are there only six mappings when there
+   are ten elements in the original array?
 
 ---
 [discrete]
-= 5. Process the Array
+= 4. Runtime Analysis
 
-In `EventLab`, implement a method with the following signature:
+**TODO:** Answer the following questions in your `answers.txt` file.
 
-[source]
-----
-public static int totalDuration(CampusEvent[] events)
-----
+Suppose the library has n books in its original array.
 
-Return the sum of the durations of all events. Call this method from `main` and print the result after printing each event.
+1. What are the best-case and worst-case runtimes of `findBook(books, title);`? Explain what inputs produce each case.
+2. What is the runtime of `countCopies(books, title);`? Does it depend on how many copies of the title exist?
+3. What is the expected runtime of building the entire inventory map?
 
-After saving and compiling all your java files, run `java EventLab` again. You
-should get the following output:
-
-[source]
-----
-Painting: 90 minutes
-Documentary: 80 minutes
-Robotics: 60 minutes
-Animation: 95 minutes
-Total: 325 minutes
-----
-
----
-[discrete]
-= Submit Your Work
-
-Upload the following files to Gradescope:
-
-- `Timed.java`
-- `CampusEvent.java`
-- `Workshop.java`
-- `Film.java`
-- `EventLab.java`
-- `events.txt`
-- `answers.txt` (four short conceptual responses)
-
-Submit your own work. If you are stuck, submit what you have completed and include a brief description of the issue in `answers.txt`.
+**TODO**: Show Prof. Shiptoski your work and then you are all done with lab 10.
 
 
