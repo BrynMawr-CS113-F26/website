@@ -173,129 +173,82 @@ Your code should work for any value of `name`.
 
 ---
 [discrete]
-= Question 3: Constructors and `this`
+= Question 3: Linear Search & Runtime
 
-Consider the following program.
+Consider an array of daily temperatures: `int[] temps = {65, 72, 68, 81, 75, 59, 84};`
 
-1. The program contains two errors. Identify and correct them.
+We want to implement a method with the following signature: `public static int findFirstAbove(int[] temps, int threshold)`
 
-2. Explain why `this.name = name` behaves differently from `name = name`.
+The method should return the index of the first temperature
+strictly greater than `threshold`.
 
-[source]
-----
-class Student {
+If no such temperature exists, the method should return `-1`.
 
-  private String name;
-  private int year;
+The search should stop as soon as a matching element is found.
 
-  public void Student(String name, int year) {
-    name = name;
-    year = year;
-
-  }
-
-}
-----
-
-++++
-<div class="pagebreak"> </div>
-++++
-
----
-[discrete]
-= Question 4: Inheritance & Overriding
-
-Consider the following program.
-
-[source]
-----
-class Vehicle {
-
-    private int speed;
-
-    public Vehicle(int speed) {
-      this.speed = speed;
-    }
-
-    public int getSpeed() {
-      return speed;
-    }
-
-    public void move() {
-      System.out.println("Moving at " + speed);
-    }
-}
-
-
-class Bike extends Vehicle {
-
-    public Bike(int speed) {
-      super(speed);
-    }
-
-    @Override
-
-    public void move() {
-      System.out.println("Pedaling at " + getSpeed());
-  }
-}
-----
-
-Answer the following questions.
-
-* What is printed?
-
-[source]
-----
-Vehicle v = new Vehicle(10);
-
-Bike b = new Bike(15);
-
-
-v.move();
-
-b.move();
-----
-
-* Explain what `super(speed)` does in the `Bike` constructor.
+- Implement the method.
 
 {nbsp} +
 {nbsp} +
-
-* If we remove the overridden `move()` method from `Bike`, what will `b.move()` print?
-
 {nbsp} +
 {nbsp} +
 
----
-[discrete]
-= Question 5: Write Code
+- For each method call, give the return value and the
+number of array elements examined.
 
-Consider the following code.
+[cols="3", options="header"]
+|===
+
+| Method call | Return value | Elements examined  
+
+| `findFirstAbove(temps, 70)`
+|    
+|   
+
+| `findFirstAbove(temps, 80)`
+|
+|
+
+
+| `findFirstAbove(temps, 90)`
+|
+|
+
+|===
+
+- A student proposes the following alternative
+implementation:
 
 [source]
 ----
-class Employee {
-    private String name;
+```java
+public static int findFirstAbove(int[] temps, int threshold) {
+    int result = -1;
 
-    public Employee(String name) {
-      this.name = name;
+    for (int i = 0; i < temps.length; i++) {
+        if (temps[i] > threshold) {
+            result = i;
+        }
     }
 
-    public String getName() {
-      return name;
-    }
-
-    public void describe() {
-      System.out.println("Employee: " + name);
-    }
+    return result;
 }
 ----
 
+Does this implementation satisfy the original requirements?
 
-Write a subclass `Manager` that extends `Employee`, has a private department field, initializes both fields
-through its constructor, and overrides `describe()` to print the manager’s name and department.
+If not, provide a specific example demonstrating the problem
+and explain how to fix it.
 
+
+{nbsp} +
+{nbsp} +
+{nbsp} +
+{nbsp} +
+
+- For a nonempty array of length `n`, give the best-case
+and worst-case runtime in Big O notation for both
+implementations. Briefly explain your answers.
 
 {nbsp} +
 {nbsp} +
