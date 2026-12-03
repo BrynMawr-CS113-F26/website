@@ -236,6 +236,16 @@
 
 |
 
+* link:lectures/week13lecture.pdf[Week 13 Lecture]
+* link:lectures/week13lecturenotes.pdf[Week 13 Lecture Notes]
+* link:lecture_examples/w13/Employee.java[Employee.java]
+* link:lecture_examples/w13/Main.java[Main.java]
+* link:lecture_examples/w13/Printable.java[Printable.java]
+* link:lecture_examples/w13/Shape.java[Shape.java]
+* link:lecture_examples/w13/Library.java[Library.java]
+* link:lecture_examples/w13/Manager.java[Manager.java]
+* link:lecture_examples/w13/Scores.java[Scores.java]
+
 //-----------------------------
 |14
 |Dec 1, 3 anchor:week14[]
