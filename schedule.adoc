@@ -212,6 +212,7 @@
 |*Interfaces* 
 
 * Quiz 03 Nov 17: Objects, classes, inheritance
+* link:assts/quiz3solutions.pdf[Quiz 03 Solutions]
 * No class Nov 19
 |
 * Chapter 17.7: Interfaces 
@@ -254,12 +255,16 @@
 
 // * Assignment 11: Sorting, Due Dec 4
 * Lab Dec 1: link:assts/lab10.html[Maps & Searching]
-* link:assts/practicequiz04.html[Practice Quiz 04]
+* link:assts/practicequiz04.html[Practice Quiz 04], link:assts/cs113practicequiz4solutions.pdf[Solutions]
 
 |
 * Chapter 12.7: Sequential Search
 * Chapter 12.8: Binary Search
-
+* link:lectures/week14lecture1.pdf[Week 14 Lecture 1]
+* link:lectures/week14lecture2.pdf[Week 14 Lecture 2]
+* link:lecture_examples/w14/WeekFourteen.java[WeekFourteen.java]
+* link:lecture_examples/w14/Searching.java[Searching.java]
+* link:lecture_examples/w14/BinarySearch.java[BinarySearch.java]
 
 //-----------------------------
 |15
