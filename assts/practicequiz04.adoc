@@ -1,0 +1,298 @@
+include::header.adoc[]
+
+:title: CS 113: Practice Quiz 4 (Fall 2026)
+:Author Initials: KRS
+:Date:    2026-12-03
+:Revision: 0.1
+
+[discrete]
+= {title}
+
+
+
+{nbsp} +
+{nbsp} +
+{nbsp} +
+
+
+++++
+<div class="pagebreak"> </div>
+++++
+
+[discrete]
+= Question 1: Abstract Classes & Interfaces
+
+Consider the following Java code.
+
+[source]
+----
+interface Playable {
+    void play();
+}
+
+abstract class Instrument implements Playable {
+    private String name;
+
+    public Instrument(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public abstract void tune();
+}
+
+class Guitar extends Instrument {
+    public Guitar(String name) {
+        super(name);
+    }
+
+    public void tune() {
+        System.out.println("Tuning guitar");
+    }
+}
+----
+
+Answer the following questions:
+
+- Does the `Guitar` class compile as written? If not,
+explain why and provide a correction.
+
+{nbsp} +
+{nbsp} +
+
+Assume that playing a guitar should print `"Playing guitar"`.
+
+For the remaining questions, assume that `Guitar` has been
+corrected and that each code snippet is evaluated independently.
+
+- Would the following statement compile?
+Explain why or why not.
+
+`Instrument i = new Instrument("Piano");`
+
+{nbsp} +
+{nbsp} +
+{nbsp} +
+
+- Would the following code compile? If so, what is printed?
+
+[source]
+----
+Instrument i = new Guitar("Acoustic");
+i.tune();
+System.out.println(i.getName());
+----
+
+{nbsp} +
+{nbsp} +
+{nbsp} +
+
+- Would the following code compile?
+Explain why or why not.
+
+[source]
+----
+Playable p = new Guitar("Electric");
+p.tune();
+----
+
+{nbsp} +
+{nbsp} +
+{nbsp} +
+
+
+++++
+<div class="pagebreak"> </div>
+++++
+
+---
+[discrete]
+= Question 2: Code Tracing
+
+Consider the following program.
+
+[source]
+----
+class Counter {
+  private int count;
+
+  public Counter(int start) {
+      count = start;
+  }
+
+  public void increment() {
+    count++;
+  }
+
+  public int getCount() {
+    return count;
+  }
+
+}
+----
+
+What is printed by the following code? Show the values of a and b after each statement.
+
+[source]
+----
+Counter a = new Counter(3);
+
+Counter b = a;
+
+b.increment();
+
+
+System.out.println(a.getCount());
+
+
+b = new Counter(10);
+
+a.increment();
+
+
+System.out.println(b.getCount());
+
+System.out.println(a.getCount());
+----
+
+{nbsp} +
+{nbsp} +
+{nbsp} +
+
+++++
+<div class="pagebreak"> </div>
+++++
+
+---
+[discrete]
+= Question 3: Constructors and `this`
+
+Consider the following program.
+
+1. The program contains two errors. Identify and correct them.
+
+2. Explain why `this.name = name` behaves differently from `name = name`.
+
+[source]
+----
+class Student {
+
+  private String name;
+  private int year;
+
+  public void Student(String name, int year) {
+    name = name;
+    year = year;
+
+  }
+
+}
+----
+
+++++
+<div class="pagebreak"> </div>
+++++
+
+---
+[discrete]
+= Question 4: Inheritance & Overriding
+
+Consider the following program.
+
+[source]
+----
+class Vehicle {
+
+    private int speed;
+
+    public Vehicle(int speed) {
+      this.speed = speed;
+    }
+
+    public int getSpeed() {
+      return speed;
+    }
+
+    public void move() {
+      System.out.println("Moving at " + speed);
+    }
+}
+
+
+class Bike extends Vehicle {
+
+    public Bike(int speed) {
+      super(speed);
+    }
+
+    @Override
+
+    public void move() {
+      System.out.println("Pedaling at " + getSpeed());
+  }
+}
+----
+
+Answer the following questions.
+
+* What is printed?
+
+[source]
+----
+Vehicle v = new Vehicle(10);
+
+Bike b = new Bike(15);
+
+
+v.move();
+
+b.move();
+----
+
+* Explain what `super(speed)` does in the `Bike` constructor.
+
+{nbsp} +
+{nbsp} +
+
+* If we remove the overridden `move()` method from `Bike`, what will `b.move()` print?
+
+{nbsp} +
+{nbsp} +
+
+---
+[discrete]
+= Question 5: Write Code
+
+Consider the following code.
+
+[source]
+----
+class Employee {
+    private String name;
+
+    public Employee(String name) {
+      this.name = name;
+    }
+
+    public String getName() {
+      return name;
+    }
+
+    public void describe() {
+      System.out.println("Employee: " + name);
+    }
+}
+----
+
+
+Write a subclass `Manager` that extends `Employee`, has a private department field, initializes both fields
+through its constructor, and overrides `describe()` to print the manager’s name and department.
+
+
+{nbsp} +
+{nbsp} +
+{nbsp} +
+{nbsp} +
