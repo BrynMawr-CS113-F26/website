@@ -110,53 +110,58 @@ p.tune();
 
 ---
 [discrete]
-= Question 2: Code Tracing
+= Question 2: Maps
 
-Consider the following program.
-
-[source]
-----
-class Counter {
-  private int count;
-
-  public Counter(int start) {
-      count = start;
-  }
-
-  public void increment() {
-    count++;
-  }
-
-  public int getCount() {
-    return count;
-  }
-
-}
-----
-
-What is printed by the following code? Show the values of a and b after each statement.
+Consider the following program. Assume that all necessary imports are provided.
 
 [source]
 ----
-Counter a = new Counter(3);
+Map<String, Integer> scores = new HashMap<>();
 
-Counter b = a;
+scores.put("Alice", 80);
+scores.put("Bob", 90);
+scores.put("Charlie", 75);
 
-b.increment();
+scores.put("Alice", scores.get("Alice") + 5);
 
+System.out.println(scores.get("Alice"));
+System.out.println(scores.size());
+System.out.println(scores.containsKey("David"));
 
-System.out.println(a.getCount());
+scores.remove("Bob");
 
-
-b = new Counter(10);
-
-a.increment();
-
-
-System.out.println(b.getCount());
-
-System.out.println(a.getCount());
+System.out.println(scores.size());
 ----
+
+- What is printed by the above code?
+Write each line of output in order.
+
+{nbsp} +
+{nbsp} +
+{nbsp} +
+
+- Draw the contents of the map after the code finishes
+executing. The order of the entries does not matter.
+
+{nbsp} +
+{nbsp} +
+{nbsp} +
+
+- Suppose we have the following variable:
+
+[source]
+----
+String name = "David";
+----
+
+Write code that:
+
+* Increases the person's score by 10 if they already exist
+  in the map.
+* Adds the person to the map with an initial score of 10
+  otherwise.
+
+Your code should work for any value of `name`.
 
 {nbsp} +
 {nbsp} +

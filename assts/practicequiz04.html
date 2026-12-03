@@ -133,54 +133,84 @@ p.tune();</code></pre>
 </div>
 <div class="pagebreak"> </div>
 <hr>
-<h2 id="_question_2_code_tracing" class="discrete">Question 2: Code Tracing</h2>
+<h2 id="_question_2_maps" class="discrete">Question 2: Maps</h2>
 <div class="paragraph">
-<p>Consider the following program.</p>
+<p>Consider the following program. Assume that all necessary imports are provided.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code>class Counter {
-  private int count;
+<pre class="highlight"><code>Map&lt;String, Integer&gt; scores = new HashMap&lt;&gt;();
 
-  public Counter(int start) {
-      count = start;
-  }
+scores.put("Alice", 80);
+scores.put("Bob", 90);
+scores.put("Charlie", 75);
 
-  public void increment() {
-    count++;
-  }
+scores.put("Alice", scores.get("Alice") + 5);
 
-  public int getCount() {
-    return count;
-  }
+System.out.println(scores.get("Alice"));
+System.out.println(scores.size());
+System.out.println(scores.containsKey("David"));
 
-}</code></pre>
+scores.remove("Bob");
+
+System.out.println(scores.size());</code></pre>
 </div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>What is printed by the above code?
+Write each line of output in order.</p>
+</li>
+</ul>
 </div>
 <div class="paragraph">
-<p>What is printed by the following code? Show the values of a and b after each statement.</p>
+<p>&#160;<br>
+&#160;<br>
+&#160;<br></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Draw the contents of the map after the code finishes
+executing. The order of the entries does not matter.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>&#160;<br>
+&#160;<br>
+&#160;<br></p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Suppose we have the following variable:</p>
+</li>
+</ul>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code>Counter a = new Counter(3);
-
-Counter b = a;
-
-b.increment();
-
-
-System.out.println(a.getCount());
-
-
-b = new Counter(10);
-
-a.increment();
-
-
-System.out.println(b.getCount());
-
-System.out.println(a.getCount());</code></pre>
+<pre class="highlight"><code>String name = "David";</code></pre>
 </div>
+</div>
+<div class="paragraph">
+<p>Write code that:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Increases the person&#8217;s score by 10 if they already exist
+in the map.</p>
+</li>
+<li>
+<p>Adds the person to the map with an initial score of 10
+otherwise.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Your code should work for any value of <code>name</code>.</p>
 </div>
 <div class="paragraph">
 <p>&#160;<br>
@@ -340,7 +370,7 @@ through its constructor, and overrides <code>describe()</code> to print the mana
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-03 06:29:23 -0500
+Last updated 2026-12-03 06:33:15 -0500
 </div>
 </div>
 <script type="text/x-mathjax-config">
