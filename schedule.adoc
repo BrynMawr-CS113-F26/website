@@ -274,6 +274,7 @@
 // * link:studyguide-final.html[Final Study Guide]
 // * Class April 28: Review Quizzo and party
 * Lab Dec 8: Quiz 04 (Abstract classes, interfaces, maps)
+* link:assts/cs113practicefinal.pdf[Practice Final]
 
 |
 * Chapter 13: Objects of Arrays
