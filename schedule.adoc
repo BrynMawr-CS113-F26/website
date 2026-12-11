@@ -211,7 +211,7 @@
 |Nov 17, 19 anchor:week12[]
 |*Interfaces* 
 
-* Quiz 03 Nov 17: Objects, classes, inheritance
+* link:assts/cs113quiz3.pdf[Quiz 03] Nov 17: Objects, classes, inheritance
 * link:assts/quiz3solutions.pdf[Quiz 03 Solutions]
 * No class Nov 19
 |
