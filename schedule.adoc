@@ -269,15 +269,11 @@
 //-----------------------------
 |15
 |Dec 8, 10 anchor:week15[]
-|*Sorting Algorithms, Runtime Analysis, Final Review* 
+|*Final Review* 
 
-// * link:studyguide-final.html[Final Study Guide]
-// * Class April 28: Review Quizzo and party
-* Lab Dec 8: Quiz 04 (Abstract classes, interfaces, maps)
-* link:assts/cs113practicefinal.pdf[Practice Final]
+* link:assts/cs113practicefinal.pdf[Practice Final], link:assts/cs113practicefinalsolutions.pdf[Solutions]
 
 |
-* Chapter 13: Objects of Arrays
 
 |===
 
