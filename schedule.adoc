@@ -99,7 +99,8 @@
 
 * Lab Oct 6: Finish last week's lab
 * link:assts/practicequiz01.html[Practice Quiz with Solutions]
-* Quiz 01 Oct 8: Java basics, conditionals, loops, recursion
+* link:assts/cs113quiz1.pdf[Quiz 01] Oct 8: Java basics, conditionals, loops, recursion
+* link:assts/cs113quiz1solutions.pdf[Quiz 01 Solutions]
 
 |
 // * link:lectures/Lecture-Week06-Feb24-IntroAssembly.pdf[Lecture Feb 24]
