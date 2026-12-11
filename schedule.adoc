@@ -271,6 +271,7 @@
 |Dec 8, 10 anchor:week15[]
 |*Final Review* 
 
+* link:assts/cs113quiz4.pdf[Quiz 4], link:assts/cs113quiz4solutions.pdf[Solutions]
 * link:assts/cs113practicefinal.pdf[Practice Final], link:assts/cs113practicefinalsolutions.pdf[Solutions]
 
 |
