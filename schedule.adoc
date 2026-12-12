@@ -152,8 +152,8 @@
 |*Class Design, Files & Exceptions* 
 
 * Lab Oct 27: Review Practice Quiz 02
-* Quiz 02 Oct 29: Nested loops, nested conditionals, arrays, 2D arrays, mutable / immutable objects 
-// * link:assts/asst08.html[Assignment 08]: Image Conscious. Due March 20th at midnight
+* link:assts/cs113quiz2.pdf[Quiz 02] Oct 29: Nested loops, nested conditionals, arrays, 2D arrays, mutable / immutable objects 
+* link:assts/cs113quiz4solutions.pdf[Quiz 2 Solutions]
 
 | 
 * Chapter 11: Designing Classes
