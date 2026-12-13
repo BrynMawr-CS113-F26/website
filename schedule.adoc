@@ -153,7 +153,7 @@
 
 * Lab Oct 27: Review Practice Quiz 02
 * link:assts/cs113quiz2.pdf[Quiz 02] Oct 29: Nested loops, nested conditionals, arrays, 2D arrays, mutable / immutable objects 
-* link:assts/cs113quiz4solutions.pdf[Quiz 2 Solutions]
+* link:assts/cs113quiz2solutions.pdf[Quiz 2 Solutions]
 
 | 
 * Chapter 11: Designing Classes
